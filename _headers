@@ -1,0 +1,40 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-XSS-Protection: "1; mode=block"
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Resource-Policy: same-site
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  X-DNS-Prefetch-Control: off
+
+# 静态资源长缓存（防反复拉取 + 防缓存投毒）
+/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.png
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.svg
+  Cache-Control: public, max-age=86400
+
+/*.js
+  Cache-Control: public, max-age=86400
+
+/*.css
+  Cache-Control: public, max-age=86400
+
+# HTML 页面浏览器缓存 10 分钟（边缘仍动态→地理围栏不受影响，减少重复回源）
+/*.html
+  Cache-Control: public, max-age=600
+
+# 敏感页面禁用缓存（防信息残留）
+/admin/*
+  Cache-Control: no-store
+
+/private/*
+  Cache-Control: no-store, private

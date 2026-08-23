@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# 私密页面与后台不收录
+Disallow: /private/
+Disallow: /admin/
+Disallow: /private-gate.html
+Disallow: /warn.html
+
+# 评论系统接口不收录
+Disallow: /api/
+
+# 站点地图
+Sitemap: https://kang0234.me/sitemap.xml

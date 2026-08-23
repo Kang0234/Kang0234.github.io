@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:"ZCOOLKuaiLe","Ubuntu","PingFang SC","Microsoft YaHei",sans-serif;
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#ffe3f0,#ffc4e0 45%,#ff9ecb);
+  padding:20px;
+}
+.card{
+  background:rgba(255,255,255,.94);
+  border:3px solid #2b1e33;
+  border-radius:20px;
+  box-shadow:6px 6px 0 rgba(43,30,51,.18);
+  padding:42px 36px;
+  max-width:430px;width:90%;
+  text-align:center;
+  transform:rotate(-1deg);
+  transition:transform .3s cubic-bezier(.34,1.8,.5,1),box-shadow .3s ease;
+}
+.card:hover{transform:rotate(0deg) translateY(-4px);box-shadow:8px 8px 0 rgba(43,30,51,.2);}
+.card .lock{font-size:52px;display:block;margin-bottom:12px;animation:lock-bob 2.2s ease-in-out infinite;}
+@keyframes lock-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.card h2{
+  margin-bottom:14px;color:#2b1e33;font-size:22px;font-weight:900;
+}
+.card p{color:#8a6f83;margin-bottom:30px;font-size:15px;line-height:1.8;}
+.card .btn-access{
+  display:inline-block;padding:13px 32px;
+  background:linear-gradient(135deg,#ff5ca8,#b388ff 60%,#4dd0e1);
+  color:#fff;border:3px solid #2b1e33;border-radius:999px;
+  text-decoration:none;font-size:15px;font-weight:800;
+  box-shadow:4px 4px 0 rgba(43,30,51,.18);
+  transition:transform .25s cubic-bezier(.34,1.8,.5,1),box-shadow .25s ease;
+}
+.card .btn-access:hover{transform:translateY(-3px) scale(1.04);box-shadow:6px 6px 0 rgba(43,30,51,.22);}
+.card .tips{font-size:12.5px;color:#b999ad;margin-top:26px;}
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="lock">🔒</span>
+  <h2>此页面仅供权限者访问</h2>
+  <p>这里是我们的私密小树洞<br>请完成 Cloudflare Access 身份验证后进入</p>
+  <a href="/private/" class="btn-access">🌸 前往认证</a>
+  <p class="tips">仅限川渝地区 · 仅限授权用户</p>
+</div>
+</body>
+</html>
