@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f0e8">
+<title>七中育才白鹭湾校区 · 小学部 3D 校园</title>
+<style>
+  html,body{margin:0;height:100%;background:#f4f0e8}
+  #boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#1c241f;font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.08em;box-sizing:border-box}
+  #boot small{display:block;opacity:.55;font-size:12px;margin-top:8px;letter-spacing:.14em}
+  #boot .err{color:#a3412c;letter-spacing:0;max-width:30em}
+  #boot .err a{color:#2259b2}
+</style>
+</head>
+<body>
+<div id="boot">正在展开 3D 校园…<small id="bootSub">七中育才白鹭湾校区（小学部）</small></div>
+<script>
+(async function () {
+  var sub = document.getElementById('bootSub');
+  var cdn = 'https://cdn.jsdelivr.net/gh/Kang0234/bailuwan-primary-3d@59d0dbb5b53fafcd4cc621c0ed70659c007215de/';
+  try {
+    var res = await fetch(cdn + 'index.html', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    var html = await res.text();
+    html = html.replace(/\.\/vendor\//g, cdn + 'vendor/');
+    document.open();
+    document.write(html);
+    document.close();
+  } catch (err) {
+    sub.className = 'err';
+    sub.innerHTML = '模型加载失败：' + String(err && err.message || err) + '<br>请刷新重试，或前往仓库查看：<a href="https://github.com/Kang0234/bailuwan-primary-3d">github.com/Kang0234/bailuwan-primary-3d</a>';
+  }
+})();
+</script>
+</body>
+</html>
