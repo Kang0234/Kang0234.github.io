@@ -1,0 +1,52 @@
+name: Sync bailuwan-primary site
+
+on:
+  push:
+    paths:
+      - .github/workflows/sync-bailuwan.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download built site from bailuwan-primary-3d
+        run: |
+          set -euo pipefail
+          BASE="https://raw.githubusercontent.com/Kang0234/bailuwan-primary-3d/main"
+          rm -rf /tmp/site && mkdir -p /tmp/site/vendor /tmp/site/src
+          for f in index.html build.py; do
+            curl -fsSL --retry 3 -A "Mozilla/5.0" "$BASE/$f" -o "/tmp/site/$f"
+          done
+          for f in three.module.min.js OrbitControls.js; do
+            curl -fsSL --retry 3 -A "Mozilla/5.0" "$BASE/vendor/$f" -o "/tmp/site/vendor/$f"
+          done
+          for f in template.html style.css app.js; do
+            curl -fsSL --retry 3 -A "Mozilla/5.0" "$BASE/src/$f" -o "/tmp/site/src/$f"
+          done
+          mkdir -p bailuwan-primary/vendor bailuwan-primary/src
+          cp -f /tmp/site/index.html bailuwan-primary/index.html
+          cp -f /tmp/site/build.py bailuwan-primary/build.py
+          cp -f /tmp/site/vendor/* bailuwan-primary/vendor/
+          cp -f /tmp/site/src/* bailuwan-primary/src/
+          echo "Synced files:"
+          find bailuwan-primary -maxdepth 2 -type f | sort
+
+      - name: Commit and push if changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bailuwan-primary
+          if git diff --cached --quiet; then
+            echo "No changes to sync."
+          else
+            git commit -m "chore: 同步白鹭湾校区小学部 3D 校园静态页面（同源自托管）"
+            git push
+          fi
