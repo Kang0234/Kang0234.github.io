@@ -18,9 +18,9 @@
 <script>
 (async function () {
   var sub = document.getElementById('bootSub');
-  var cdn = 'https://cdn.jsdelivr.net/gh/Kang0234/bailuwan-primary-3d@59d0dbb5b53fafcd4cc621c0ed70659c007215de/';
+  var cdn = 'https://cdn.jsdelivr.net/gh/Kang0234/bailuwan-primary-3d@main/';
   try {
-    var res = await fetch(cdn + 'index.html', { cache: 'no-store' });
+    var res = await fetch(cdn + 'site.txt', { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     var html = await res.text();
     html = html.replace(/\.\/vendor\//g, cdn + 'vendor/');
