@@ -50,3 +50,5 @@ jobs:
             git commit -m "chore: 同步白鹭湾校区小学部 3D 校园静态页面（同源自托管）"
             git push
           fi
+
+# refresh 2026-12-19-r2
