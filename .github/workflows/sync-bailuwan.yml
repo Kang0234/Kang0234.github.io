@@ -47,8 +47,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to sync."
           else
-            git commit -m "chore: 同步白鹭湾校区 3D 校园静态页面（自包含单文件版）"
+            git commit -m "chore: 同步白鹭湾校区 3D 校园（小学教学楼改日字形 + 阶梯）"
             git push
           fi
 
-# refresh 2026-12-20-r5-selfcontained
+# refresh 2026-12-20-r6
