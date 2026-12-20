@@ -27,7 +27,7 @@ jobs:
           for f in three.module.min.js OrbitControls.js; do
             curl -fsSL --retry 3 -A "Mozilla/5.0" "$BASE/vendor/$f" -o "/tmp/site/vendor/$f"
           done
-          for f in template.html style.css app.js; do
+          for f in template.html style.css app.js app.bundle.js; do
             curl -fsSL --retry 3 -A "Mozilla/5.0" "$BASE/src/$f" -o "/tmp/site/src/$f"
           done
           mkdir -p bailuwan-primary/vendor bailuwan-primary/src
@@ -47,8 +47,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to sync."
           else
-            git commit -m "chore: 同步白鹭湾校区小学部 3D 校园静态页面（同源自托管）"
+            git commit -m "chore: 同步白鹭湾校区 3D 校园静态页面（自包含单文件版）"
             git push
           fi
 
-# refresh 2026-12-20-r4
+# refresh 2026-12-20-r5-selfcontained
